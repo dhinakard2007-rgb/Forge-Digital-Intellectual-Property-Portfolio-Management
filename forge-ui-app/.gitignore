@@ -1,0 +1,28 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+/forge-backend/media/
+/forge-backend/staticfiles/
+.env
+venv/
+env/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+/forge-ui/dist/
+/forge-ui/.vite/
+npm-debug.log*
+
+# Playwright
+/forge-ui/test-results/
+/forge-ui/playwright-report/
+/forge-ui/playwright/.cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

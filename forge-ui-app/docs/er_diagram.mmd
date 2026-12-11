@@ -1,0 +1,85 @@
+erDiagram
+    USER ||--o| USERPROFILE : "has"
+    USER ||--o{ IPASSET : "uploads (owner_user)"
+    USER ||--o{ DOCUMENTACCESSLOG : "performs"
+    USER ||--o{ NOTIFICATION : "receives"
+    USER ||--o{ COMMENT : "writes"
+    IPASSET ||--o{ DOCUMENTACCESSLOG : "logged for"
+    IPASSET ||--o{ NOTIFICATION : "referenced by"
+    IPASSET ||--o{ COMMENT : "has"
+
+    USER {
+        int id PK
+        string username
+        string email
+        string password_hash
+        bool is_staff
+        bool is_superuser
+    }
+
+    USERPROFILE {
+        int id PK
+        int user_id FK
+        string role "admin, attorney, paralegal, finance, client"
+        string totp_secret
+        bool is_2fa_enabled
+        datetime last_active_at
+        datetime terms_accepted_at
+        string terms_version
+        datetime deletion_requested_at
+    }
+
+    IPASSET {
+        int id PK
+        string asset_id UK "e.g. IP-1001"
+        string title
+        string type "Patent, Trademark, Copyright, Trade Secret, Design, Driving Licence, Domain Name"
+        string status "Granted, Registered, Pending, Under Review, Expired, Abandoned"
+        string jurisdiction
+        string application_number
+        string owner
+        int owner_user_id FK
+        date filing_date
+        date registration_date
+        date expiry_date
+        text description
+        file document "encrypted at rest"
+        datetime expiry_reminder_sent_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    DOCUMENTACCESSLOG {
+        int id PK
+        int asset_id FK
+        int user_id FK
+        string action "token_issued, viewed, denied"
+        string ip_address
+        datetime accessed_at
+    }
+
+    NOTIFICATION {
+        int id PK
+        int user_id FK
+        string type "expiry_reminder, comment, document_access, system"
+        string message
+        int asset_id FK "nullable"
+        bool is_read
+        datetime created_at
+    }
+
+    COMMENT {
+        int id PK
+        int asset_id FK
+        int user_id FK
+        text body
+        datetime created_at
+    }
+
+    CONTACTMESSAGE {
+        int id PK
+        string name
+        string email
+        text message
+        datetime created_at
+    }
